@@ -1,6 +1,10 @@
 import styled from "@emotion/styled";
 
 export const MainCon = styled.div`
+  position: relative;
+
+  z-index: 1;
+
   display: flex;
   flex-direction: row;
   align-items: flex-end;
@@ -10,7 +14,7 @@ export const MainCon = styled.div`
 
   & > h3 {
     font-size: 100px;
-    line-height: 1.73;
+    /* line-height: 1.73; */
     letter-spacing: -2.5px;
     font-weight: 700;
 
@@ -18,6 +22,8 @@ export const MainCon = styled.div`
   }
 
   & > p {
+   transform: translate(0, -12px);
+
     text-transform: uppercase;
 
     font-size: 20px;

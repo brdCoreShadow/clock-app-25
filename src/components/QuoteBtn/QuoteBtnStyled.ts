@@ -26,8 +26,12 @@ export const BtnStyled = styled.button`
 
     display: inline-block;
 
+    content: "";
+
     top: 0;
     right: 0;
+
+    transform: translate(-8px, 8px);
 
     width: 40px;
     height: 40px;
@@ -37,5 +41,9 @@ export const BtnStyled = styled.button`
     background-image: url("data:image/svg+xml;utf8,<svg width='40' height='40' xmlns='http://www.w3.org/2000/svg'><g fill='none' fill-rule='evenodd'><circle fill='%23303030' cx='20' cy='20' r='20'/><path stroke='%23FFF' stroke-width='2' d='M14 23l6-6 6 6'/></g></svg>");
 
     border-radius: 50%;
+  }
+
+  &:hover, &:focus, &:active{
+    cursor: pointer;
   }
 `;
