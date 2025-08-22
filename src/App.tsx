@@ -7,9 +7,10 @@ import QuoteBtn from "./components/QuoteBtn/QuoteBtn";
 import TimeLayout from "./layouts/TimeLayout/TimeLayout";
 import { getGeoLocation } from "./utils/services";
 import { IClockData } from "./utils/types";
+import Loading from "./components/Loading/Loading";
 
 const App: React.FC = () => {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(true);
   const [clockData, setClockData] = useState<IClockData | null>(null);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ const App: React.FC = () => {
         const country = geoLocation.location.country.alpha2;
 
         setClockData({ code, city, timeZone, country });
+        setLoading(false)
       } catch (error) {
         console.error(error);
       }
@@ -35,12 +37,15 @@ const App: React.FC = () => {
 
   return (
     <SC.AppStyled>
+      {loading ? <Loading/> : <>
       <TimeLayout>
         <DayPart />
         <CurrentTime />
         <Location />
         <QuoteBtn />
       </TimeLayout>
+      </>}
+      
     </SC.AppStyled>
   );
 };

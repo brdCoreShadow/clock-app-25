@@ -1,5 +1,5 @@
 import axios from "axios";
-import { geolocation, worldTime } from "./api";
+import { geolocation } from "./api";
 
 export const getTime = async () => {
   try {
