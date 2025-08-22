@@ -1,16 +1,24 @@
 import styled from "@emotion/styled";
 
-import bgDayPic from "../../assets/images/mobile/bg-image-daytime.jpg";
+import bgDayPicMob from "../../assets/images/mobile/bg-image-daytime.jpg";
+import bgNightPicMob from "../../assets/images/mobile/bg-image-nighttime.jpg"
+import { ITime, IToggle } from "@/utils/types";
 
-export const MainCon = styled.div`
+export const MainCon = styled.div<Partial<ITime> & Partial <IToggle>>`
   position: relative;
 
-  padding-top: 80px;
-  padding-bottom: 82px;
+  display: ${({isShare}) => isShare ? "flex" : "block"};
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding-top: ${({isShare}) => isShare ? "32px" : "80px"};
+  padding-bottom: ${({isShare}) => isShare ? "32px" : "80px"};
+
   padding-left: 16px;
   padding-right: 16px;
 
-  background-image: url(${bgDayPic});
+  background-image: ${({dayPart}) => dayPart === "goodEvening" ? `url(${bgDayPicMob})`: `url(${bgNightPicMob})`};
+  background-size:cover;
 
   &::before {
     display: inline-block;

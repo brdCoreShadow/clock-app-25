@@ -9,6 +9,7 @@ export const getCurrentTime = ():ITime => {
 
   let currentHours
   let currentMinutes
+  let dayPart
 
   if (hours < 10) {
     currentHours = "0"+hours
@@ -22,5 +23,14 @@ export const getCurrentTime = ():ITime => {
     currentMinutes= ""+minutes
   }
 
-  return {currentHours, currentMinutes}
+  if(hours >= 5 && hours < 12){
+    dayPart = "good morning"
+  } else if(hours >= 12 && hours < 18){
+    dayPart = "good afternoon"
+  } else {
+    dayPart = "good evening"
+  }
+
+  return {currentHours, currentMinutes, dayPart}
 };
+

@@ -1,6 +1,7 @@
+import { IToggle } from "@/utils/types";
 import styled from "@emotion/styled";
 
-export const BtnStyled = styled.button`
+export const BtnStyled = styled.button<Partial<IToggle>>`
   position: relative;
 
   padding-top: 16px;
@@ -31,7 +32,10 @@ export const BtnStyled = styled.button`
     top: 0;
     right: 0;
 
-    transform: translate(-8px, 8px);
+    transform: ${({ isShare }) =>
+      isShare
+        ? "translate(-8px, 8px) rotate(180deg)"
+        : "translate(-8px, 8px) rotate(0)"};
 
     width: 40px;
     height: 40px;
@@ -43,7 +47,9 @@ export const BtnStyled = styled.button`
     border-radius: 50%;
   }
 
-  &:hover, &:focus, &:active{
+  &:hover,
+  &:focus,
+  &:active {
     cursor: pointer;
   }
 `;

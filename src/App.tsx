@@ -5,25 +5,53 @@ import DayPart from "./components/DayPart/DayPart";
 import Location from "./components/Location/Location";
 import QuoteBtn from "./components/QuoteBtn/QuoteBtn";
 import TimeLayout from "./layouts/TimeLayout/TimeLayout";
-import { getGeoLocation } from "./utils/services";
-import { IClockData, ITime } from "./utils/types";
+import { getGeoLocation, getRandomQuote } from "./utils/services";
+import { IClockData, IQuote, ITime } from "./utils/types";
 import Loading from "./components/Loading/Loading";
 import { getCurrentTime } from "./utils/helpers";
+import RandomQuote from "./components/RandomQuote/RandomQuote";
+import { useToggle } from "./hooks/useToggle";
 
 const App: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [clockData, setClockData] = useState<IClockData | null>(null);
-  const [currentTime, setCurrentTime] = useState<ITime | null>(null)
+  const [currentTime, setCurrentTime] = useState<ITime | null>(null);
+  const [randomQuote, setRandomQuote] = useState<IQuote | null>(null);
+
+  const { isShare, toggleShare } = useToggle();
+
+  const fetchRandomQuote = async () => {
+    try {
+      const randomQuote = await getRandomQuote();
+      setRandomQuote(randomQuote);
+    } catch (error) {
+      console.error("quote error:", error);
+    }
+  };
+
+  const handleToggleQuote = () => {
+    if (!isShare) {
+      toggleShare();
+      fetchRandomQuote();
+    } else {
+      toggleShare();
+      setRandomQuote(null);
+    }
+  };
+
+  const refreshQuote = () => {
+    fetchRandomQuote()
+  }
 
   useEffect(() => {
     const fetchGeo = async () => {
       try {
         const geoLocation = await getGeoLocation();
 
-        const code = geoLocation.timezone.code;
-        const city = geoLocation.location.city.name;
-        const timeZone = geoLocation.timezone.id;
-        const country = geoLocation.location.country.alpha2;
+        const code = geoLocation.countryCode;
+        const city = geoLocation.city;
+        const timeZone = geoLocation.timezone;
+        const country = geoLocation.country;
 
         setClockData({ code, city, timeZone, country });
         setLoading(false);
@@ -35,12 +63,11 @@ const App: React.FC = () => {
     fetchGeo();
   }, []);
 
-  useEffect (() => {
-    const currentTime = getCurrentTime()
+  useEffect(() => {
+    const currentTime = getCurrentTime();
 
-    setCurrentTime(currentTime)
-    
-  }, [])
+    setCurrentTime(currentTime);
+  }, []);
 
   if (loading || !clockData || !currentTime) {
     return (
@@ -51,15 +78,24 @@ const App: React.FC = () => {
   }
 
   const { code, city, country } = clockData;
-  const {currentHours, currentMinutes} = currentTime;
+  const { currentHours, currentMinutes, dayPart } = currentTime;
 
   return (
     <SC.AppStyled>
-      <TimeLayout>
-        <DayPart />
-        <CurrentTime code={code} currentHours={currentHours} currentMinutes={currentMinutes}/>
-        <Location city={city} country={country}/>
-        <QuoteBtn />
+      <TimeLayout dayPart={dayPart} isShare={isShare}>
+        {isShare && randomQuote && (
+          <RandomQuote author={randomQuote.author} quote={randomQuote.quote} refresh={refreshQuote}/>
+        )}
+        <div>
+          <DayPart dayPart={dayPart} />
+          <CurrentTime
+            code={code}
+            currentHours={currentHours}
+            currentMinutes={currentMinutes}
+          />
+          <Location city={city} country={country} />
+          <QuoteBtn toggleShare={handleToggleQuote} isShare={isShare} />
+        </div>
       </TimeLayout>
     </SC.AppStyled>
   );
