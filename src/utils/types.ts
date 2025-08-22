@@ -8,3 +8,8 @@ export interface IClockData {
     country:string;
     timeZone:string;
 }
+
+export interface ITime {
+    currentHours:string;
+    currentMinutes:string;
+}

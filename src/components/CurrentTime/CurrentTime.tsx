@@ -1,12 +1,14 @@
-import * as SC from "./CurrentTimeStyled"
+import * as SC from "./CurrentTimeStyled";
 
-const CurrentTime = () => {
-    return ( 
-        <SC.MainCon>
-            <h3>11:37</h3>
-            <p>bst</p>
-        </SC.MainCon>
-     );
-}
- 
+import { IClockData, ITime } from "@/utils/types";
+
+const CurrentTime: React.FC<Partial<IClockData> & ITime> = ({ code, currentHours, currentMinutes }) => {
+  return (
+    <SC.MainCon>
+      <h3>{currentHours}:{currentMinutes}</h3>
+      <p>{code}</p>
+    </SC.MainCon>
+  );
+};
+
 export default CurrentTime;

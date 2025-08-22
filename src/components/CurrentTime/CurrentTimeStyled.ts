@@ -13,6 +13,8 @@ export const MainCon = styled.div`
   margin-bottom: 40px;
 
   & > h3 {
+    margin-right: 16px;
+
     font-size: 100px;
     /* line-height: 1.73; */
     letter-spacing: -2.5px;
@@ -22,7 +24,7 @@ export const MainCon = styled.div`
   }
 
   & > p {
-   transform: translate(0, -12px);
+    transform: translate(0, -12px);
 
     text-transform: uppercase;
 
