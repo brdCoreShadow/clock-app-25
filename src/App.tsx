@@ -11,6 +11,8 @@ import Loading from "./components/Loading/Loading";
 import { getCurrentTime } from "./utils/helpers";
 import RandomQuote from "./components/RandomQuote/RandomQuote";
 import { useToggle } from "./hooks/useToggle";
+import DataLayout from "./layouts/DataLayout/DataLayout";
+import DataList from "./components/DataList/DataList";
 
 const App: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
@@ -73,7 +75,7 @@ const App: React.FC = () => {
     setInterval(() => {
       const currentTime = getCurrentTime();
 
-      setCurrentTime(currentTime);      
+      setCurrentTime(currentTime);
     }, 60000);
   });
 
@@ -109,6 +111,11 @@ const App: React.FC = () => {
           <QuoteBtn toggleShare={handleToggleQuote} isShare={isShare} />
         </div>
       </TimeLayout>
+      {!isShare && (
+        <DataLayout>
+          <DataList />
+        </DataLayout>
+      )}
     </SC.AppStyled>
   );
 };
