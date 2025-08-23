@@ -52,6 +52,9 @@ const App: React.FC = () => {
     const fetchGeo = async () => {
       try {
         const geoLocation = await getGeoLocation();
+        const res = await fetch("/api/geo");
+        const data = await res.json();
+         console.log(data);
 
         const code = geoLocation.countryCode;
         const city = geoLocation.city;
