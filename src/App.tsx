@@ -40,8 +40,8 @@ const App: React.FC = () => {
   };
 
   const refreshQuote = () => {
-    fetchRandomQuote()
-  }
+    fetchRandomQuote();
+  };
 
   useEffect(() => {
     const fetchGeo = async () => {
@@ -69,6 +69,14 @@ const App: React.FC = () => {
     setCurrentTime(currentTime);
   }, []);
 
+  useEffect(() => {
+    setInterval(() => {
+      const currentTime = getCurrentTime();
+
+      setCurrentTime(currentTime);      
+    }, 60000);
+  });
+
   if (loading || !clockData || !currentTime) {
     return (
       <SC.AppStyled>
@@ -84,7 +92,11 @@ const App: React.FC = () => {
     <SC.AppStyled>
       <TimeLayout dayPart={dayPart} isShare={isShare}>
         {isShare && randomQuote && (
-          <RandomQuote author={randomQuote.author} quote={randomQuote.quote} refresh={refreshQuote}/>
+          <RandomQuote
+            author={randomQuote.author}
+            quote={randomQuote.quote}
+            refresh={refreshQuote}
+          />
         )}
         <div>
           <DayPart dayPart={dayPart} />

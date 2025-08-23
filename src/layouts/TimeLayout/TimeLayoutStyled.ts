@@ -17,7 +17,7 @@ export const MainCon = styled.div<Partial<ITime> & Partial <IToggle>>`
   padding-left: 16px;
   padding-right: 16px;
 
-  background-image: ${({dayPart}) => dayPart === "goodEvening" ? `url(${bgDayPicMob})`: `url(${bgNightPicMob})`};
+  background-image: ${({dayPart}) => dayPart === "good evening" ? `url(${bgNightPicMob})`: `url(${bgDayPicMob})`};
   background-size:cover;
 
   &::before {
