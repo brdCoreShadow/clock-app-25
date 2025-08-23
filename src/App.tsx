@@ -5,7 +5,7 @@ import DayPart from "./components/DayPart/DayPart";
 import Location from "./components/Location/Location";
 import QuoteBtn from "./components/QuoteBtn/QuoteBtn";
 import TimeLayout from "./layouts/TimeLayout/TimeLayout";
-import { getGeoLocation, getRandomQuote } from "./utils/services";
+import { getRandomQuote } from "./utils/services";
 import { IClockData, IDateInfo, IQuote, ITime } from "./utils/types";
 import Loading from "./components/Loading/Loading";
 import { getCurrentTime, getDateInfo } from "./utils/helpers";
@@ -51,7 +51,6 @@ const App: React.FC = () => {
     const currentTime = getCurrentTime();
     const fetchGeo = async () => {
       try {
-        // const geoLocation = await getGeoLocation();
         const res = await fetch("/api/geo");
         const data = await res.json();
          console.log(data);
