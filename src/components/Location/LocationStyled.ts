@@ -1,10 +1,14 @@
 import styled from "@emotion/styled";
 
 export const MainCon = styled.div`
-position: relative;
-z-index: 1;
+  position: relative;
+  z-index: 1;
 
   margin-bottom: 48px;
+
+  @media (min-width: 768px) {
+    margin-bottom: 80px;
+  }
 
   & > p {
     text-transform: uppercase;
@@ -15,5 +19,11 @@ z-index: 1;
     font-weight: 700;
 
     color: #fff;
+
+    @media (min-width: 768px){
+        font-size: 24px;
+        line-height: 1.1;
+        letter-spacing: 4.8px;
+    }
   }
 `;
