@@ -2,6 +2,9 @@ import styled from "@emotion/styled";
 
 import bgDayPicMob from "../../assets/images/mobile/bg-image-daytime.jpg";
 import bgNightPicMob from "../../assets/images/mobile/bg-image-nighttime.jpg";
+import bgDayPicTab from "../../assets/images/tablet/bg-image-daytime.jpg"
+import bgNightPicTab from "../../assets/images/tablet/bg-image-nighttime.jpg"
+
 import { ITime, IToggle } from "@/utils/types";
 
 export const MainCon = styled.div<Partial<ITime> & Partial<IToggle>>`
@@ -32,6 +35,11 @@ export const MainCon = styled.div<Partial<ITime> & Partial<IToggle>>`
     padding-bottom: ${({ isShare }) => (isShare ? "64px" : "118px")};
     padding-left: 64px;
     padding-right: 128px;
+
+     background-image: ${({ dayPart }) =>
+    dayPart === "good evening"
+      ? `url(${bgNightPicTab})`
+      : `url(${bgDayPicTab})`};
   }
 
   &::before {
