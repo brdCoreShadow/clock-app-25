@@ -7,6 +7,8 @@ import { ITime, IToggle } from "@/utils/types";
 export const MainCon = styled.div<Partial<ITime> & Partial <IToggle>>`
   position: relative;
 
+  height: ${({isShare}) => isShare && "100vh"};;
+
   display: ${({isShare}) => isShare ? "flex" : "block"};
   flex-direction: column;
   justify-content: space-between;

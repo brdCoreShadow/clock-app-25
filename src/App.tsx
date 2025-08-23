@@ -6,9 +6,9 @@ import Location from "./components/Location/Location";
 import QuoteBtn from "./components/QuoteBtn/QuoteBtn";
 import TimeLayout from "./layouts/TimeLayout/TimeLayout";
 import { getGeoLocation, getRandomQuote } from "./utils/services";
-import { IClockData, IQuote, ITime } from "./utils/types";
+import { IClockData, IDateInfo, IQuote, ITime } from "./utils/types";
 import Loading from "./components/Loading/Loading";
-import { getCurrentTime } from "./utils/helpers";
+import { getCurrentTime, getDateInfo } from "./utils/helpers";
 import RandomQuote from "./components/RandomQuote/RandomQuote";
 import { useToggle } from "./hooks/useToggle";
 import DataLayout from "./layouts/DataLayout/DataLayout";
@@ -19,6 +19,7 @@ const App: React.FC = () => {
   const [clockData, setClockData] = useState<IClockData | null>(null);
   const [currentTime, setCurrentTime] = useState<ITime | null>(null);
   const [randomQuote, setRandomQuote] = useState<IQuote | null>(null);
+  const [dateInfo, setDateInfo] = useState<IDateInfo | null>(null);
 
   const { isShare, toggleShare } = useToggle();
 
@@ -46,16 +47,18 @@ const App: React.FC = () => {
   };
 
   useEffect(() => {
+    const dateInfo = getDateInfo();
+    const currentTime = getCurrentTime();
     const fetchGeo = async () => {
       try {
         const geoLocation = await getGeoLocation();
 
         const code = geoLocation.countryCode;
         const city = geoLocation.city;
-        const timeZone = geoLocation.timezone;
+        const timezone = geoLocation.timezone;
         const country = geoLocation.country;
 
-        setClockData({ code, city, timeZone, country });
+        setClockData({ code, city, timezone, country });
         setLoading(false);
       } catch (error) {
         console.error(error);
@@ -63,12 +66,8 @@ const App: React.FC = () => {
     };
 
     fetchGeo();
-  }, []);
-
-  useEffect(() => {
-    const currentTime = getCurrentTime();
-
     setCurrentTime(currentTime);
+    setDateInfo(dateInfo);
   }, []);
 
   useEffect(() => {
@@ -79,7 +78,7 @@ const App: React.FC = () => {
     }, 60000);
   });
 
-  if (loading || !clockData || !currentTime) {
+  if (loading || !clockData || !currentTime || !dateInfo) {
     return (
       <SC.AppStyled>
         <Loading />
@@ -87,8 +86,9 @@ const App: React.FC = () => {
     );
   }
 
-  const { code, city, country } = clockData;
+  const { code, city, country, timezone } = clockData;
   const { currentHours, currentMinutes, dayPart } = currentTime;
+  const { dayOfWeek, dayOfYear, weekNumber } = dateInfo;
 
   return (
     <SC.AppStyled>
@@ -113,7 +113,12 @@ const App: React.FC = () => {
       </TimeLayout>
       {!isShare && (
         <DataLayout>
-          <DataList />
+          <DataList
+            timezone={timezone}
+            dayOfWeek={dayOfWeek}
+            dayOfYear={dayOfYear}
+            weekNumber={weekNumber}
+          />
         </DataLayout>
       )}
     </SC.AppStyled>

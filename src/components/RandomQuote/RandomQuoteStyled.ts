@@ -9,8 +9,6 @@ export const MainCon = styled.div`
   align-items: flex-start;
   justify-content: space-between;
 
-  margin-bottom: 148px;
-
   & > div{
     max-width: 80%;
   }

@@ -6,7 +6,7 @@ export interface IClockData {
   code: string;
   city: string;
   country: string;
-  timeZone: string;
+  timezone: string;
 }
 
 export interface ITime {
@@ -27,4 +27,10 @@ export interface IToggle {
 
 export interface IRefreshQuote {
 refresh:()=>void;
+}
+
+export interface IDateInfo {
+    dayOfYear:number;
+    dayOfWeek:number;
+    weekNumber:number;
 }
