@@ -10,6 +10,10 @@ export const MainCon = styled.div`
     margin-bottom: 80px;
   }
 
+  @media (min-width: 1280px){
+    margin-bottom: 0;
+  }
+
   & > p {
     text-transform: uppercase;
 
