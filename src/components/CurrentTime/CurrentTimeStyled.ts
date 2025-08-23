@@ -16,11 +16,17 @@ export const MainCon = styled.div`
     margin-right: 16px;
 
     font-size: 100px;
-    /* line-height: 1.73; */
     letter-spacing: -2.5px;
     font-weight: 700;
 
     color: #fff;
+
+    @media (min-width: 768px) {
+      margin-right: 32px;
+
+      font-size: 200px;
+      letter-spacing: -5px;
+    }
   }
 
   & > p {
@@ -35,5 +41,11 @@ export const MainCon = styled.div`
     color: #fff;
 
     opacity: 0.5;
+
+    @media (min-width: 768px) {
+      transform: translate(0, -24px);
+
+      font-size: 40px;
+    }
   }
 `;
