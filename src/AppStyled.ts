@@ -11,3 +11,10 @@ height: 100vh;
     margin-right: auto;
 }
 `
+
+export const DeskFlexCon = styled.div`
+display: flex;
+flex-direction: row;
+align-items: center;
+justify-content: space-between;
+`

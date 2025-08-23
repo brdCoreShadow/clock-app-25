@@ -107,8 +107,10 @@ const App: React.FC = () => {
             currentHours={currentHours}
             currentMinutes={currentMinutes}
           />
+          <SC.DeskFlexCon>
           <Location city={city} country={country} />
           <QuoteBtn toggleShare={handleToggleQuote} isShare={isShare} />
+          </SC.DeskFlexCon>
         </div>
       </TimeLayout>
       {!isShare && (

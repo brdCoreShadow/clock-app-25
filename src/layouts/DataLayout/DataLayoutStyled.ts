@@ -14,4 +14,11 @@ background-color: rgba(128, 128, 128, 0.5);
     padding-left: 64px;
     padding-right: 64px;
 }
+
+@media (min-width: 1280px){
+    padding-top: 80px;
+    padding-bottom: 68px;
+    padding-left: 164px;
+    padding-right: 164px;
+}
 `
